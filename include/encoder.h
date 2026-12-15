@@ -21,8 +21,6 @@ class Encoder{
         void tick();
         long getTicks();
 
-
-
         float getDistance();
         void resetDistance();        
 

@@ -5,11 +5,11 @@ Bluetooth bt;
 DriveSystem ds;
 
 void left_interrupt(){
-  ds.l_encoderInterrupt();
+  ds.lEncoderInterrupt();
 }
 
 void right_interrupt(){
-  ds.r_encoderInterrupt();
+  ds.rEncoderInterrupt();
 }
 
 void setup(void){
@@ -22,8 +22,8 @@ void setup(void){
   ds.begin(4, 1);
   bt.begin();
 
-  attachInterrupt(digitalPinToInterrupt(LEFT_ENCODER_A), left_interrupt, RISING);
-  attachInterrupt(digitalPinToInterrupt(RIGHT_ENCODER_A), right_interrupt, RISING);
+  attachInterrupt(digitalPinToInterrupt(L_ENCODER_A), left_interrupt, RISING);
+  attachInterrupt(digitalPinToInterrupt(R_ENCODER_A), right_interrupt, RISING);
   //delay(10000);
   //robot.auto();
 }
@@ -46,7 +46,7 @@ void loop(void){
   Serial.print("\n");
 
   if (pressed && button == 1){
-    ds.moveStraight(100);
+    ds.driveForward(100, 100);
   }else{
     ds.stop();
   }
