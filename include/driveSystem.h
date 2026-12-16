@@ -4,10 +4,12 @@
 #include "motor.h"
 #include "encoder.h"
 
-#define L_ENCODER_A A2
-#define R_ENCODER_A A3
-#define L_ENCODER_B A0
-#define R_ENCODER_B A1
+struct DriveSystemEncoderPins {
+    int l_A;
+    int l_B;
+    int r_A;
+    int r_B;
+};
 
 class DriveSystem{
     private:
@@ -18,19 +20,19 @@ class DriveSystem{
         Encoder l_encoder;
         Encoder r_encoder;
         
+        static DriveSystem* instance;
+        static void lInterruptHandler();
+        static void rInterruptHandler();
 
     public:
-        DriveSystem();
+        DriveSystem(DriveSystemEncoderPins pins);
         
         void begin(int l_port, int r_port);
         
         // Encoders
-        void lEncoderInterrupt();
-        void rEncoderInterrupt();
-
-        void resetDistance();
-        float getLeftDistance();
-        float getRightDistance();
+        void resetTicks();
+        float getLeftTicks();
+        float getRightTicks();
 
         // Movement
         void driveForward(int l, int r);
