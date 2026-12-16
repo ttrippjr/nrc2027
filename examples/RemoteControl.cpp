@@ -10,16 +10,11 @@ DriveSystem ds(DriveSystemEncoderPins{
 });
 
 void setup(void){
-    Serial.begin(115200);
-    // while ( !Serial ) delay(10);   // for nrf52840 with native usb
-
     Wire.begin();
-    Serial.println("Starting...") ;
+    Serial.begin(115200);
 
     ds.begin(4, 1);
     bt.begin();
-    //delay(10000);
-    //robot.auto();
 }
 
 void loop(void){
@@ -44,5 +39,4 @@ void loop(void){
             ds.stop();
         }
     }
-
 }
