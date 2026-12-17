@@ -3,7 +3,6 @@
 #include <string.h>
 #include <Arduino.h>
 #include <bluefruit.h>
-#include "driveSystem.h"
 
 #define PACKET_OTHERPACKET_LEN          (19)
 #define PACKET_BUTTON_LEN               (5)
