@@ -25,21 +25,14 @@ void loop(void){
         }
         Serial.print("\n");
 
-        if (pressed && button == 1){
-            ds.driveForward(100, 100);
+        if (pressed){
+            if(button == B_UP) ds.driveForward(100, 100);
+            if(button == B_RIGHT) ds.turnRight(100, 100);
+            if(button == B_LEFT) ds.turnLeft(100, 100);
+            if(button == B_DOWN) ds.driveBackward(100, 100);
         }else{
             ds.stop();
         }
     }
-    
-    Serial.print(F("L: ")); Serial.print(ps.getLeftDistance());
-    Serial.print(F(" mm | F: ")); Serial.print(ps.getFrontDistance());
-    Serial.print(F(" mm | R: ")); Serial.print(ps.getRightDistance());
-    Serial.println(F(" mm"));
-
-    Serial.print(ds.getLeftTicks());
-    Serial.print("\t");
-    Serial.print(ds.getRightTicks());
-    Serial.print("\n");
 
 }

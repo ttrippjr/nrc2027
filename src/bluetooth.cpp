@@ -101,14 +101,13 @@ uint8_t readPacket(BLEUart *ble_uart)
   return replyidx;
 }
 
+void Bluetooth::println(const char* v) { bleuart.printf("%s\n", v); }
+void Bluetooth::println(int v) { bleuart.printf("%d\n", v); }
+void Bluetooth::println(float v) { bleuart.printf("%f\n", v); }
 
-void Bluetooth::logValue(const char* label, float value) {
-  bleuart.printf("%s: %d\n", label, value);
-}
-
-void Bluetooth::logValue(const char* label) {
-  bleuart.println(label);
-}
+void Bluetooth::print(const char* v) { bleuart.printf("%s", v); }
+void Bluetooth::print(int v) { bleuart.printf("%d", v); }
+void Bluetooth::print(float v) { bleuart.printf("%f", v); }
 
 void Bluetooth::startAdv(void)
 {

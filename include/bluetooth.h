@@ -34,8 +34,15 @@ class Bluetooth {
     void startAdv(void);
   public:
     Bluetooth() = default;
-    void logValue(const char* label, float value);
-    void logValue(const char* label);
+
+    void println(const char* v);
+    void println(int v);
+    void println(float v);
+    
+    void print(const char* v);
+    void print(int v);
+    void print(float v);
+
     void begin();
     ButtonPress read(void);
     
