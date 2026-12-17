@@ -55,10 +55,7 @@ void updateSensor(Adafruit_VL53L1X &sensor, int16_t &distanceOut) {
 
 void setup() {
     Serial.begin(115200);
-    uint32_t t0 = millis();
-    while (!Serial && (millis() - t0 < 3000)) {
-        delay(10);
-    }
+    while ( !Serial ) delay(10);
 
     pinMode(XSHUT_LEFT, OUTPUT);  digitalWrite(XSHUT_LEFT, LOW);
     pinMode(XSHUT_FRONT, OUTPUT); digitalWrite(XSHUT_FRONT, LOW);
