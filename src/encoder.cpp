@@ -1,9 +1,9 @@
 #include "encoder.h"
 
 Encoder::Encoder(int a, int b, bool is_reversed) 
-    : pin_A(a)
+    : ticks(0)
+    , pin_A(a)
     , pin_B(b)
-    , ticks(0)
     , is_reversed(is_reversed)
 {
     pinMode(pin_A, INPUT_PULLUP);

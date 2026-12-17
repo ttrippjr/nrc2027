@@ -5,10 +5,8 @@
 #include "encoder.h"
 
 struct DriveSystemEncoderPins {
-    int l_A;
-    int l_B;
-    int r_A;
-    int r_B;
+    int a;
+    int b;
 };
 
 class DriveSystem{
@@ -25,7 +23,10 @@ class DriveSystem{
         static void rInterruptHandler();
 
     public:
-        DriveSystem(DriveSystemEncoderPins pins);
+        DriveSystem(
+            DriveSystemEncoderPins l_pins, 
+            DriveSystemEncoderPins r_pins
+        );
         
         void begin(int l_port, int r_port);
         

@@ -7,10 +7,10 @@
 
 class Encoder{
     private:
-        volatile long ticks = 0;
-        bool is_reversed = false;
+        volatile long ticks;
         int pin_A;
         int pin_B;
+        bool is_reversed;
     
     public:
         Encoder(int a, int b, bool r);

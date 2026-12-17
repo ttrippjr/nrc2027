@@ -1,18 +1,9 @@
 #include "proximity_system.h"
 
 ProximitySystem ps(
-    ProximitySystemSensorPins{ //left
-        .xshut = 11,
-        .addr = 0x30
-    },
-    ProximitySystemSensorPins{ //front
-        .xshut = 12,
-        .addr = 0x31
-    },
-    ProximitySystemSensorPins{ //right
-        .xshut = 13,
-        .addr = 0x32
-    }
+    { .xshut = 11, .addr = 0x30 }, //left sensor pins
+    { .xshut = 12, .addr = 0x31 }, //front sensor pins
+    { .xshut = 13, .addr = 0x32 }  //right sensor pins
 );
 
 void setup() {

@@ -2,10 +2,13 @@
 
 DriveSystem* DriveSystem::instance = nullptr;
 
-DriveSystem::DriveSystem(DriveSystemEncoderPins pins) 
+DriveSystem::DriveSystem(
+    DriveSystemEncoderPins l_pins,
+    DriveSystemEncoderPins r_pins
+) 
     : AFMS()
-    , l_encoder(pins.l_A, pins.l_B, false)
-    , r_encoder(pins.r_A, pins.r_B, true) 
+    , l_encoder(l_pins.a, l_pins.b, false)
+    , r_encoder(r_pins.a, r_pins.b, true) 
 {} 
 
 void DriveSystem::begin(int l_port, int r_port){

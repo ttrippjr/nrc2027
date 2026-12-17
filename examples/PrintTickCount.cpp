@@ -1,12 +1,10 @@
 #include "drive_system.h"
 #include "bluetooth.h"
 
-DriveSystem ds(DriveSystemEncoderPins{
-    .l_A = 6, 
-    .l_B = 5, 
-    .r_A = 10, 
-    .r_B = 9
-});
+DriveSystem ds(
+    { .a = 6, .b = 5 }, // left encoder pins
+    { .a = 10, .b = 9 } // right encoder pins
+);
 
 void setup(void){
     Wire.begin();
