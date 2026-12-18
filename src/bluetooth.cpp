@@ -1,5 +1,7 @@
 #include "bluetooth.h"
 
+#include <cstdarg>
+#include <cstdio>
 #include <string.h>
 #include <Arduino.h>
 #include <bluefruit.h>
@@ -13,11 +15,6 @@
 /* Buffer to hold incoming characters */
 uint8_t packetbuffer[READ_BUFSIZE+1];
 
-/**************************************************************************/
-/*!
-    @brief  Casts the four bytes at the specified address to a float
-*/
-/**************************************************************************/
 float parsefloat(uint8_t *buffer) 
 {
   float f;
@@ -25,13 +22,6 @@ float parsefloat(uint8_t *buffer)
   return f;
 }
 
-/**************************************************************************/
-/*! 
-    @brief  Prints a hexadecimal value in plain characters
-    @param  data      Pointer to the byte data
-    @param  numBytes  Data length in bytes
-*/
-/**************************************************************************/
 void printHex(const uint8_t * data, const uint32_t numBytes)
 {
   uint32_t szPos;
@@ -108,6 +98,19 @@ void Bluetooth::println(float v) { bleuart.printf("%f\n", v); }
 void Bluetooth::print(const char* v) { bleuart.printf("%s", v); }
 void Bluetooth::print(int v) { bleuart.printf("%d", v); }
 void Bluetooth::print(float v) { bleuart.printf("%f", v); }
+
+void Bluetooth::printf(const char* format, ...) {
+  char buffer[256];
+
+  va_list args;
+  va_start(args, format);
+
+  vsnprintf(buffer, sizeof(buffer), format, args);
+
+  va_end(args);
+
+  bleuart.write((const uint8_t*)buffer, strlen(buffer));
+}
 
 void Bluetooth::startAdv(void)
 {

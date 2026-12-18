@@ -43,6 +43,8 @@ class Bluetooth {
     void print(int v);
     void print(float v);
 
+    void printf(const char* format, ...);
+
     void begin();
     ButtonPress read(void);
     

@@ -6,23 +6,23 @@ void Motor::begin(Adafruit_MotorShield &AFMS, int port){
     backward();
     forward();
 
-    setSpeed(0);
+    setPWM(0);
 
     Serial.print("Motor ");
     Serial.print(port);
     Serial.println(" Initiated");
 }
 
-void Motor::setSpeed(int speed){
-    if (speed > 255) speed = 255;
-    if (speed < 0) speed = 0;
+void Motor::setPWM(int pwm){
+    if (pwm > 255) pwm = 255;
+    if (pwm < 0) pwm = 0;
     
-    this->speed = speed;
-    motor->setSpeed(speed);
+    this->pwm = pwm;
+    motor->setSpeed(pwm);
 }
 
-int Motor::getSpeed(){
-    return speed;
+int Motor::getPWM(){
+    return pwm;
 }
 
 void Motor::forward(){

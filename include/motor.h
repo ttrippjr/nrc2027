@@ -6,14 +6,14 @@
 class Motor{
     private:
         Adafruit_DCMotor* motor;
-        int speed;
+        int pwm;
     
     public:
         Motor() = default;
         void begin(Adafruit_MotorShield &AFMS, int port);
         
-        void setSpeed(int speed);
-        int getSpeed();
+        void setPWM(int pwm);
+        int getPWM();
 
         void forward();
         void backward();

@@ -32,8 +32,8 @@ class DriveSystem{
         
         // Encoders
         void resetTicks();
-        float getLeftTicks();
-        float getRightTicks();
+        long getLeftTicks();
+        long getRightTicks();
 
         // Movement
         void setWheelVelocity(int l, int r);

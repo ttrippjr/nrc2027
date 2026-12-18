@@ -52,33 +52,32 @@ void DriveSystem::resetTicks(){
     r_encoder.reset();
 }
 
-float DriveSystem::getLeftTicks(){
+long DriveSystem::getLeftTicks(){
     return l_encoder.getTicks();
 }
 
-float DriveSystem::getRightTicks(){
+long DriveSystem::getRightTicks(){
     return r_encoder.getTicks();
 }
 
 //Movement
 void DriveSystem::setWheelVelocity(int l, int r){
-    l_motor.setSpeed(abs(l));
-    r_motor.setSpeed(abs(r));
-
-    if (r > 0) {
-        r_motor.forward();
-    } else if (r < 0) {
-        r_motor.backward();
-    } else {
-        r_motor.stop();
-    }
-
+    l_motor.setPWM(abs(l));
     if (l > 0) {
         l_motor.forward();
     } else if (l < 0) {
         l_motor.backward();
     } else {
         l_motor.stop();
+    }
+
+    r_motor.setPWM(abs(r));
+    if (r > 0) {
+        r_motor.forward();
+    } else if (r < 0) {
+        r_motor.backward();
+    } else {
+        r_motor.stop();
     }
 }
 
