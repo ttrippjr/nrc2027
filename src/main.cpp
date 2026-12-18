@@ -1,5 +1,18 @@
 #include "robot.h"
 
+#define TOP_SPEED 250
+#define WHEEL_DAMP_WEIGHT 4
+
+static bool upHeld = false;
+static bool downHeld = false;
+static bool leftHeld = false;
+static bool rightHeld = false;
+
+int l_goalspeed = 0;
+int r_goalspeed = 0;
+float l_currentspeed = 0;
+float r_currentspeed = 0;
+
 void setup(void){
     Serial.begin(115200);
     // while ( !Serial ) delay(10);
@@ -17,22 +30,32 @@ void loop(void){
 
         Serial.print("Button ");
         Serial.print(button);
-        if (pressed) {
-            Serial.print(" pressed.");
-        }
-        else{
-            Serial.print(" released.");
-        }
-        Serial.print("\n");
+        Serial.println(pressed ? " pressed." : " released.");
 
-        if (pressed){
-            if(button == B_UP) ds.driveForward(100, 100);
-            if(button == B_RIGHT) ds.turnRight(100, 100);
-            if(button == B_LEFT) ds.turnLeft(100, 100);
-            if(button == B_DOWN) ds.driveBackward(100, 100);
-        }else{
-            ds.stop();
-        }
+        int throttle = 0;
+        int turn = 0;
+
+        if (button == B_UP)    upHeld = pressed;
+        if (button == B_DOWN)  downHeld = pressed;
+        if (button == B_LEFT)  leftHeld = pressed;
+        if (button == B_RIGHT) rightHeld = pressed;
+
+        if (upHeld)    throttle += TOP_SPEED;
+        if (downHeld)  throttle -= TOP_SPEED;
+        if (rightHeld) turn += TOP_SPEED;
+        if (leftHeld)  turn -= TOP_SPEED;
+
+        l_goalspeed = constrain(throttle + turn, -TOP_SPEED, TOP_SPEED); 
+        r_goalspeed = constrain(throttle - turn, -TOP_SPEED, TOP_SPEED);
     }
 
+    Serial.print("l_currentspeed ");
+    Serial.print(l_currentspeed);
+    Serial.print(", r_currentspeed ");
+    Serial.println(r_currentspeed);
+
+    damp(l_currentspeed, l_goalspeed, WHEEL_DAMP_WEIGHT, dt);
+    damp(r_currentspeed, r_goalspeed, WHEEL_DAMP_WEIGHT, dt);
+
+    ds.setWheelVelocity(round(l_currentspeed), round(r_currentspeed));
 }

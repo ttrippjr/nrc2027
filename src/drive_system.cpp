@@ -61,39 +61,30 @@ float DriveSystem::getRightTicks(){
 }
 
 //Movement
-void DriveSystem::driveForward(int l, int r){
-    r_motor.forward();
-    l_motor.forward();
+void DriveSystem::setWheelVelocity(int l, int r){
+    l_motor.setSpeed(abs(l));
+    r_motor.setSpeed(abs(r));
 
-    l_motor.setSpeed(l);
-    r_motor.setSpeed(r);
+    if (r > 0) {
+        r_motor.forward();
+    } else if (r < 0) {
+        r_motor.backward();
+    } else {
+        r_motor.stop();
+    }
+
+    if (l > 0) {
+        l_motor.forward();
+    } else if (l < 0) {
+        l_motor.backward();
+    } else {
+        l_motor.stop();
+    }
 }
 
-void DriveSystem::driveBackward(int l, int r){
-    l_motor.backward();
-    r_motor.backward();
-
-    l_motor.setSpeed(l);
-    r_motor.setSpeed(r);
-}
-
-void DriveSystem::turnLeft(int l, int r){
-    r_motor.forward();
-    l_motor.backward();
-
-    l_motor.setSpeed(l);
-    r_motor.setSpeed(r);
-}
-
-void DriveSystem::turnRight(int l, int r){
-    l_motor.forward();
-    r_motor.backward();
-
-    l_motor.setSpeed(l);
-    r_motor.setSpeed(r);
-}
-
-void DriveSystem::stop(){
-    l_motor.stop();
-    r_motor.stop();
-}
+void DriveSystem::setWheelVelocity(int speed)   { setWheelVelocity(speed, speed); }
+void DriveSystem::driveForward(int l, int r)    { setWheelVelocity(abs(l), abs(r)); }
+void DriveSystem::driveBackward(int l, int r)   { setWheelVelocity(-abs(l), -abs(r)); }
+void DriveSystem::turnLeft(int l, int r)        { setWheelVelocity(-abs(l), abs(r)); }
+void DriveSystem::turnRight(int l, int r)       { setWheelVelocity(abs(l), -abs(r)); }
+void DriveSystem::stop()                        { setWheelVelocity(0, 0); }

@@ -36,11 +36,13 @@ class DriveSystem{
         float getRightTicks();
 
         // Movement
+        void setWheelVelocity(int l, int r);
+        void setWheelVelocity(int speed);
+
         void driveForward(int l, int r);
         void driveBackward(int l, int r);
         void turnLeft(int l, int r);
         void turnRight(int l, int r);
-
         void stop();
 
 };

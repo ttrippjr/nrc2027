@@ -15,6 +15,8 @@ DriveSystem ds(
     { .a = 6, .b = 5 }, // left encoder pins
     { .a = 10, .b = 9 } // right encoder pins
 );
+static unsigned long last_micros;
+static float dt = 0;
 
 inline void robotBegin() {
     Wire.begin();
@@ -23,10 +25,26 @@ inline void robotBegin() {
     bt.begin();
     ps.begin();
     ds.begin(4, 1);
+    
+    last_micros = micros(); 
 }
 
 inline void robotUpdate() {
-    ps.update();
+    unsigned long now = micros(); 
+    dt = (now - last_micros) / 1000000.0f; 
+    last_micros = now; 
+
+    ps.update(); 
+}
+
+inline void damp(float& current, int goal, float weight, float dt) {
+    float diff = goal - current;
+    if (abs(diff) < 0.5f) {
+        current = goal;
+    } else {
+        float alpha = 1.0f - exp(-weight * dt);
+        current += diff * alpha;
+    }
 }
 
 #endif
